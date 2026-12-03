@@ -1,5 +1,6 @@
 # A Formally Verified Vertex Upper Bound for Diagonal Sections of the Hypercube
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24772868.svg)](https://doi.org/10.5281/zenodo.24772868)
 [![License: CC BY 4.0](https://img.shields.io/badge/Paper_License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](LICENSE)
@@ -27,6 +28,12 @@ for every $n, m \in \mathbb{N}$ and every $m$-dimensional real linear subspace $
    - **Lean 4 Kernel Audit**: `325` lines (`15,226` bytes), `5` theorems/lemmas, `0` auxiliary definitions/instances, zero `sorry`/`axiom`/`native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` (`lefttosolve2/open-math-agents tools/check.sh`: `accepted`).
    - **Independent Exact-Rational Verifier (`scripts/01_verify_artifact.py`)**: Pure Python stdlib (`fractions.Fraction`) enumerating and checking `45` diagonal subspaces across all `20` dimension pairs $(n, m)$ for $2 \le n \le 6$ (`508` extreme points, `418` non-diagonal mapped) in `0.502 s`.
 
+## Scope & Methodology Disclosure
+
+- **Catalog Tier**: `formalization` (Substantial Formalization)
+- **Statement Fidelity**: Exact match to OMA.S_mo_415983.main.
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_mo_415983.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
+
 ## Repository Structure
 
 ```text
@@ -48,7 +55,7 @@ for every $n, m \in \mathbb{N}$ and every $m$-dimensional real linear subspace $
 ├── reports/
 │   ├── verification_report.json        # Stage 1 exact-rational & static hygiene report
 │   ├── prior_art_report.json           # Stage 2 timestamped prior-art audit
-│   └── review_harness_report.json      # Stage 3 100/100 review & readiness report
+│   └── review_harness_report.json      # Stage 3 automated QA report
 ├── .zenodo.json                        # Zenodo deposit metadata (8 authors + ORCIDs)
 ├── CITATION.cff                        # CFF v1.2.0 citation metadata
 ├── LICENSE                             # Dual CC-BY-4.0 (paper) / MIT (code)
@@ -72,3 +79,15 @@ make all        # Run verify + paper + audit end-to-end
 ## Attribution
 
 Original problem posed by **Vanessa** on [MathOverflow 415983](https://mathoverflow.net/questions/415983) (February 12, 2022), with comments by **Dr. Richard Klitzing** and **Guillaume Aubrun**; formal statement `OMA.S_mo_415983.main` from `lefttosolve2/open-math-agents`.
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_mo_415983.lean`](lean/OMAStatements/S_mo_415983.lean) (third-party frozen statement by `lefttosolve2/open-math-agents benchmark`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main : ∀ (n m : ℕ) (V : Submodule ℝ (Fin n → ℝ)),
+    Module.finrank ℝ V = m → (1 : Fin n → ℝ) ∈ V →
+    (Set.extremePoints ℝ (Set.Icc (0 : Fin n → ℝ) 1 ∩ (V : Set (Fin n → ℝ)))).encard ≤
+      ((2 + n.choose m * (2 ^ m - 2) : ℕ) : ℕ∞) := by
+  sorry
+```
